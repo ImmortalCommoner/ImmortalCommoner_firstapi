@@ -1,0 +1,12 @@
+const express = require('express');
+const router = express.Router();
+const controller = require('../controllers/students.controller');
+
+router.get('/', controller.getAllStudents);
+router.get('/:id', controller.getStudentById);
+router.post('/', controller.createStudent);
+router.put('/:id', controller.updateStudent);
+router.patch('/:id/status', controller.updateStudentStatus);
+router.delete('/:id', controller.deleteStudent);
+
+module.exports = router;
